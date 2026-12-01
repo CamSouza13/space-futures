@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Space Futures | Research Center and Journal</title>
+<meta name="description" content="Space Futures is a research center and peer-reviewed, diamond open access journal at Oregon State University, working on the science of living and working beyond Earth.">
+<meta property="og:title" content="Space Futures">
+<meta property="og:description" content="Research center and open access journal at Oregon State University.">
+<meta property="og:image" content="hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,200..900&family=Inter+Tight:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#030406;--ink:#ECEEF2;--dim:#8A909C;--faint:#4A4F59;--line:rgba(236,238,242,.10);
+  --hot:#FF5A1F;--ice:#9CC7FF;
+  --display:'Archivo',system-ui,sans-serif;--body:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  --pad:clamp(16px,4vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+::selection{background:var(--hot);color:#000}
+
+/* film grain + vignette */
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:100;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+main,header,footer{position:relative;z-index:1}
+
+.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.hot{color:var(--hot)}
+
+/* nav */
+header.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad);
+  background:linear-gradient(#030406e6,#03040600);transition:background .4s}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:26px;height:26px}
+.brand b{font-family:var(--display);font-stretch:125%;font-weight:800;letter-spacing:.08em;font-size:14px;text-transform:uppercase}
+nav.links{display:flex;gap:28px}
+nav.links a{text-decoration:none;font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);transition:color .2s}
+nav.links a:hover{color:var(--ink)}
+.cta{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border:1px solid var(--hot);color:var(--hot);padding:9px 14px;transition:.2s}
+.cta:hover{background:var(--hot);color:#000}
+@media(max-width:860px){nav.links{display:none}}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;display:flex;align-items:flex-end}
+.hero .bg{position:absolute;inset:-6%;background:url(hero.jpg) center 60%/cover no-repeat;animation:drift 40s ease-in-out infinite alternate;filter:saturate(.8) contrast(1.1)}
+@keyframes drift{from{transform:scale(1.04) translate3d(0,0,0)}to{transform:scale(1.16) translate3d(-2%,-1.5%,0)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:
+  linear-gradient(180deg,#030406 0%,#03040600 26%,#03040600 48%,#030406f2 88%,#030406 100%),
+  radial-gradient(120% 80% at 50% 40%,transparent 40%,#030406cc 100%)}
+.hero .scan{position:absolute;left:0;right:0;height:1px;z-index:2;background:linear-gradient(90deg,transparent,var(--hot),transparent);opacity:.5;animation:scan 7s linear infinite}
+@keyframes scan{from{top:8%}to{top:96%}}
+.hero-in{position:relative;z-index:3;width:100%;padding:0 var(--pad) clamp(40px,8vh,90px)}
+.hero h1{font-family:var(--display);font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:.84;letter-spacing:-.01em;
+  font-size:clamp(64px,15.5vw,250px);margin:18px 0 22px}
+.hero h1 span{display:block;overflow:hidden}
+.hero h1 span i{display:block;font-style:normal;transform:translateY(105%);animation:rise 1.4s cubic-bezier(.2,.8,.1,1) forwards}
+.hero h1 span:nth-child(2) i{animation-delay:.15s;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.hero h1 span:nth-child(3) i{animation-delay:.3s}
+@keyframes rise{to{transform:none}}
+.hero-row{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--pad);align-items:end}
+.hero p.lede{max-width:560px;font-size:clamp(17px,1.5vw,20px);color:#C9CDD5;opacity:0;animation:fade 1.2s .9s forwards}
+.hero .meta{display:flex;gap:28px;justify-content:flex-end;flex-wrap:wrap;opacity:0;animation:fade 1.2s 1.1s forwards}
+.hero .meta div b{display:block;font-family:var(--display);font-stretch:110%;font-weight:600;font-size:15px;color:var(--ink);letter-spacing:.02em;text-transform:none;margin-top:4px}
+@keyframes fade{to{opacity:1}}
+.coords{position:absolute;top:90px;right:var(--pad);z-index:3;text-align:right;line-height:1.9}
+@media(max-width:760px){.hero-row{grid-template-columns:1fr}.hero .meta{justify-content:flex-start}.coords{display:none}}
+
+/* marquee */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:18px 0;background:#030406}
+.marquee div{display:inline-block;animation:mq 60s linear infinite}
+.marquee span{font-family:var(--display);font-stretch:125%;font-weight:300;font-size:clamp(18px,2.4vw,30px);text-transform:uppercase;letter-spacing:.06em;color:var(--faint);margin-right:48px}
+.marquee span em{font-style:normal;color:var(--hot);margin-right:48px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:clamp(90px,14vh,170px) var(--pad);position:relative}
+.label{display:flex;align-items:center;gap:14px;margin-bottom:34px}
+.label::before{content:"";width:34px;height:1px;background:var(--hot)}
+h2.big{font-family:var(--display);font-weight:800;font-stretch:75%;text-transform:uppercase;line-height:.9;letter-spacing:-.005em;font-size:clamp(44px,7.4vw,118px);max-width:14ch}
+h2.big .o{color:transparent;-webkit-text-stroke:1.2px var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,110px);align-items:start}
+.copy p{color:#C2C6CE;margin-bottom:18px;max-width:58ch}
+.copy p strong{color:var(--ink);font-weight:500}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1.2s cubic-bezier(.2,.8,.1,1),transform 1.2s cubic-bezier(.2,.8,.1,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* cinematic band */
+.band{position:relative;height:88vh;min-height:520px;overflow:hidden;display:flex;align-items:center;padding:0 var(--pad)}
+.band .bg{position:absolute;inset:-12% 0;background-position:center;background-size:cover;will-change:transform;filter:saturate(.75) contrast(1.1)}
+.band::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#030406f5 0%,#030406b0 45%,#03040630 100%),linear-gradient(180deg,#030406 0%,transparent 18%,transparent 82%,#030406 100%)}
+.band-in{position:relative;z-index:2;max-width:720px}
+.band blockquote{font-family:var(--display);font-stretch:80%;font-weight:300;text-transform:uppercase;font-size:clamp(30px,4.6vw,68px);line-height:1;letter-spacing:.005em}
+.band blockquote b{font-weight:800;color:var(--hot)}
+.corner{position:absolute;width:22px;height:22px;z-index:2;border-color:var(--hot);border-style:solid;opacity:.8}
+.c1{top:24px;left:var(--pad);border-width:1px 0 0 1px}.c2{top:24px;right:var(--pad);border-width:1px 1px 0 0}
+.c3{bottom:24px;left:var(--pad);border-width:0 0 1px 1px}.c4{bottom:24px;right:var(--pad);border-width:0 1px 1px 0}
+.band .tag{position:absolute;z-index:2;bottom:34px;right:calc(var(--pad) + 34px);text-align:right}
+
+/* programs */
+.programs{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin-top:70px}
+.prog{padding:44px 40px 50px 0;border-right:1px solid var(--line);position:relative}
+.prog+.prog{padding-left:40px;border-right:0}
+.prog .n{font-family:var(--display);font-stretch:62%;font-weight:900;font-size:120px;line-height:.8;color:transparent;-webkit-text-stroke:1px #2A2E36;position:absolute;right:30px;top:30px}
+.prog h3{font-family:var(--display);font-stretch:100%;font-weight:700;font-size:30px;text-transform:uppercase;letter-spacing:.01em;margin:14px 0 14px}
+.prog p{color:#B7BBC4;max-width:46ch}
+.prog ul{list-style:none;margin-top:24px;border-top:1px solid var(--line)}
+.prog li{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.prog li span:last-child{color:var(--dim);text-align:right}
+@media(max-width:860px){.programs{grid-template-columns:1fr}.prog{border-right:0;padding-right:0}.prog+.prog{padding-left:0}}
+
+/* research grid */
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:70px}
+.field{background:var(--bg);position:relative;overflow:hidden;min-height:520px;display:flex;flex-direction:column;justify-content:flex-end;padding:34px}
+.field .ph{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.42;filter:grayscale(.4) contrast(1.15);transform:scale(1.06);transition:transform 1.6s cubic-bezier(.2,.8,.1,1),opacity .8s}
+.field::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#03040600 20%,#030406 85%)}
+.field:hover .ph{transform:scale(1.14);opacity:.62}
+.field>*:not(.ph){position:relative;z-index:2}
+.field h3{font-family:var(--display);font-weight:700;font-stretch:90%;text-transform:uppercase;font-size:26px;line-height:1.05;margin:12px 0}
+.field p{color:#AEB3BC;font-size:15.5px}
+@media(max-width:960px){.fields{grid-template-columns:1fr}.field{min-height:420px}}
+
+/* principles */
+.principles{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:70px;border-top:1px solid var(--line)}
+.pr{padding:34px 28px 10px 0;border-right:1px solid var(--line)}
+.pr+.pr{padding-left:28px}.pr:last-child{border-right:0}
+.pr h4{font-family:var(--display);font-stretch:110%;font-weight:700;font-size:19px;text-transform:uppercase;margin:16px 0 10px}
+.pr p{color:#AEB3BC;font-size:15.5px}
+@media(max-width:960px){.principles{grid-template-columns:1fr 1fr}.pr{border-right:0;padding-left:0!important;border-bottom:1px solid var(--line);padding-bottom:28px}}
+@media(max-width:560px){.principles{grid-template-columns:1fr}}
+
+/* trajectory */
+.traj{margin-top:80px;position:relative}
+.traj::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:linear-gradient(90deg,var(--hot),var(--line) 60%)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.step{position:relative;padding-top:42px}
+.step::before{content:"";position:absolute;top:4px;left:0;width:11px;height:11px;border:1px solid var(--hot);background:var(--bg);transform:rotate(45deg)}
+.step.now::before{background:var(--hot);box-shadow:0 0 0 6px #ff5a1f22,0 0 24px var(--hot)}
+.step h4{font-family:var(--display);font-stretch:75%;font-weight:800;font-size:40px;text-transform:uppercase;line-height:.95;margin:10px 0 12px}
+.step p{color:#AEB3BC;font-size:15.5px}
+@media(max-width:960px){.steps{grid-template-columns:1fr 1fr}.traj::before{display:none}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+
+/* status board */
+.board{margin-top:60px;border:1px solid var(--line)}
+.row{display:grid;grid-template-columns:200px 1fr 150px;gap:20px;padding:20px 26px;border-bottom:1px solid var(--line);align-items:center}
+.row:last-child{border-bottom:0}
+.row .what{font-size:16px}
+.st{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-align:right}
+.st.ok{color:#6EE7A8}.st.go{color:var(--hot)}.st.next{color:var(--dim)}
+.st::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:9px;vertical-align:1px}
+.st.go::before{animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.2}}
+@media(max-width:700px){.row{grid-template-columns:1fr;gap:6px}.st{text-align:left}}
+
+/* join */
+.join{text-align:left;overflow:hidden}
+.join .bg{position:absolute;inset:0;background:url(horizon.jpg) center 70%/cover;opacity:.32;filter:grayscale(.3)}
+.join::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#030406 0%,#03040680 40%,#030406 100%)}
+.join>*:not(.bg){position:relative;z-index:2}
+.join h2{font-family:var(--display);font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:.84;font-size:clamp(64px,13vw,210px)}
+.asks{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:60px}
+.ask{background:#030406d9;padding:34px;backdrop-filter:blur(6px);text-decoration:none;display:block;transition:background .3s}
+.ask:hover{background:#0d0f14}
+.ask h4{font-family:var(--display);font-stretch:100%;font-weight:700;text-transform:uppercase;font-size:22px;margin:14px 0 10px;display:flex;justify-content:space-between}
+.ask h4 span{color:var(--hot);transition:transform .3s}
+.ask:hover h4 span{transform:translateX(6px)}
+.ask p{color:#AEB3BC;font-size:15.5px}
+@media(max-width:860px){.asks{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding:50px var(--pad) 40px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+footer p{color:var(--dim);font-size:14.5px;max-width:44ch}
+footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--faint)}
+footer .fine{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:30px;border-top:1px solid var(--line)}
+@media(max-width:760px){footer{grid-template-columns:1fr}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 span i{transform:none}.hero p.lede,.hero .meta{opacity:1}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Space Futures home">
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="6" fill="#FF5A1F"/><ellipse cx="16" cy="16" rx="15" ry="6" stroke="#ECEEF2" stroke-width="1.2" transform="rotate(-28 16 16)"/></svg>
+    <b>Space Futures</b>
+  </a>
+  <nav class="links" aria-label="Primary">
+    <a href="#mission">Mission</a><a href="#programs">Programs</a><a href="#research">Research</a><a href="#trajectory">Trajectory</a><a href="#join">Join</a>
+  </nav>
+  <a class="cta" href="mailto:souzacam@oregonstate.edu?subject=Space%20Futures">Contact</a>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding:0">
+    <div class="bg" role="img" aria-label="City lights of Earth at night, seen from the International Space Station"></div>
+    <div class="scan" aria-hidden="true"></div>
+    <div class="coords mono" aria-hidden="true">44.5646° N<br>123.2620° W<br>Corvallis, Oregon</div>
+    <div class="hero-in">
+      <div class="mono"><span class="hot">●</span>&nbsp; Oregon State University · Research center and journal</div>
+      <h1><span><i>The work</i></span><span><i>of living</i></span><span><i>beyond Earth</i></span></h1>
+      <div class="hero-row">
+        <p class="lede">Space Futures brings scientists, engineers and policy researchers together on the hardest problems of the space age: keeping people alive, fed and healthy off-world, and keeping that work open to everyone.</p>
+        <div class="meta mono">
+          <div>Journal<b>Volume 1 · 2027</b></div>
+          <div>Access<b>Diamond open</b></div>
+          <div>Host<b>OSU Libraries</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div>
+    <span>Bioregenerative life support</span><em>/</em><span>Closed ecosystems</span><em>/</em><span>Space biology</span><em>/</em><span>Planetary science</span><em>/</em><span>Earth observation</span><em>/</em><span>In-space manufacturing</span><em>/</em><span>Space policy</span><em>/</em>
+    <span>Bioregenerative life support</span><em>/</em><span>Closed ecosystems</span><em>/</em><span>Space biology</span><em>/</em><span>Planetary science</span><em>/</em><span>Earth observation</span><em>/</em><span>In-space manufacturing</span><em>/</em><span>Space policy</span><em>/</em>
+  </div></div>
+
+  <section id="mission">
+    <div class="label mono">01 · Mission</div>
+    <div class="two">
+      <h2 class="big reveal">Hard problems. <span class="o">Open</span> science.</h2>
+      <div class="copy reveal">
+        <p>Every long mission will need air, water and food that it makes for itself. The systems that do that are living ecosystems, and the science behind them is still scattered across labs, agencies and decades of reports.</p>
+        <p><strong>Space Futures exists to pull that work together.</strong> We publish it in the open, we bring the people doing it into the same room, and we build the shared data and methods the field needs to move faster.</p>
+        <p>We start with a journal. We grow into a research center at Oregon State University that convenes researchers across disciplines and institutions.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="band">
+    <div class="bg" data-par style="background-image:url(lab.jpg)"></div>
+    <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+    <div class="band-in reveal">
+      <div class="mono" style="margin-bottom:22px">Field note</div>
+      <blockquote>No one gets to orbit <b>alone.</b> Every system that keeps a crew alive was built by many hands.</blockquote>
+    </div>
+    <div class="tag mono">Collaboration · Rigor · Open access</div>
+  </div>
+
+  <section id="programs">
+    <div class="label mono">02 · Programs</div>
+    <h2 class="big reveal">Two programs. <span class="o">One</span> mission.</h2>
+    <div class="programs">
+      <div class="prog reveal">
+        <span class="n" aria-hidden="true">01</span>
+        <div class="mono hot">Publishing</div>
+        <h3>Space Futures Journal</h3>
+        <p>A peer-reviewed, diamond open access journal for interdisciplinary space science. Free to read. Free to publish. Authors keep their copyright.</p>
+        <ul>
+          <li><span>Cadence</span><span>Quarterly</span></li>
+          <li><span>First issue</span><span>Volume 1, Issue 1 · 2027</span></li>
+          <li><span>Platform</span><span>OJS@OregonDigital</span></li>
+          <li><span>License</span><span>CC BY 4.0</span></li>
+          <li><span>Review</span><span>At least two independent reviewers</span></li>
+        </ul>
+      </div>
+      <div class="prog reveal">
+        <span class="n" aria-hidden="true">02</span>
+        <div class="mono hot">Research</div>
+        <h3>Space Futures Research Center</h3>
+        <p>A home at Oregon State for collaborative research on the science of living and working beyond Earth, built with partners across universities, agencies and industry.</p>
+        <ul>
+          <li><span>Institution</span><span>Oregon State University</span></li>
+          <li><span>Faculty sponsor</span><span>Dr. Carolyn Fonyo</span></li>
+          <li><span>Approach</span><span>Interdisciplinary teams</span></li>
+          <li><span>Outputs</span><span>Open data, methods, papers</span></li>
+          <li><span>Stage</span><span>Building collaborations</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="research" style="padding-top:0">
+    <div class="label mono">03 · Research</div>
+    <h2 class="big reveal">Where we <span class="o">work</span></h2>
+    <div class="fields">
+      <article class="field reveal">
+        <div class="ph" style="background-image:url(habitat.jpg)"></div>
+        <div class="mono hot">A · Life support</div>
+        <h3>Closed ecosystems and life support</h3>
+        <p>How carbon, nitrogen, oxygen and water move through sealed habitats, and what it takes to design living systems that keep a crew alive for years.</p>
+      </article>
+      <article class="field reveal">
+        <div class="ph" style="background-image:url(crescent.jpg)"></div>
+        <div class="mono hot">B · Observation</div>
+        <h3>Observing Earth and other worlds</h3>
+        <p>Remote sensing, planetary data and the analysis methods that turn raw observations from orbit into knowledge about Earth, the Moon and Mars.</p>
+      </article>
+      <article class="field reveal">
+        <div class="ph" style="background-image:url(mars.jpg)"></div>
+        <div class="mono hot">C · Policy</div>
+        <h3>Space policy and sustainability</h3>
+        <p>Who governs orbit, how we keep it usable, and how the space economy can be built responsibly for the people on the ground.</p>
+      </article>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="label mono">04 · How we work</div>
+    <h2 class="big reveal">Built on <span class="o">hard</span> work</h2>
+    <div class="principles">
+      <div class="pr reveal"><div class="mono hot">I</div><h4>Rigor first</h4><p>Every paper is reviewed by independent experts. Methods and data are reported in full, so results can be checked and reused.</p></div>
+      <div class="pr reveal"><div class="mono hot">II</div><h4>Open by default</h4><p>No paywalls and no author fees. Research on humanity's future in space belongs to everyone.</p></div>
+      <div class="pr reveal"><div class="mono hot">III</div><h4>Across disciplines</h4><p>Biologists, engineers, data scientists and policy researchers working the same problems, from different directions.</p></div>
+      <div class="pr reveal"><div class="mono hot">IV</div><h4>Science to practice</h4><p>Work that informs real missions and real systems, with partners who build and fly them.</p></div>
+    </div>
+  </section>
+
+  <div class="band">
+    <div class="bg" data-par style="background-image:url(eva.jpg)"></div>
+    <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+    <div class="band-in reveal">
+      <div class="mono" style="margin-bottom:22px">Long view</div>
+      <blockquote>The next century in space will be decided in <b>labs</b> like ours.</blockquote>
+    </div>
+    <div class="tag mono">Space Futures · Oregon State University</div>
+  </div>
+
+  <section id="trajectory">
+    <div class="label mono">05 · Trajectory</div>
+    <h2 class="big reveal">From first issue to <span class="o">institute</span></h2>
+    <div class="traj">
+      <div class="steps">
+        <div class="step now reveal"><div class="mono hot">Now</div><h4>Publish</h4><p>Launch the journal with OSU Libraries. Recruit the editorial board, reviewers and first authors.</p></div>
+        <div class="step reveal"><div class="mono">Next</div><h4>Convene</h4><p>Bring researchers together through workshops, a speaker series and an annual symposium.</p></div>
+        <div class="step reveal"><div class="mono">Then</div><h4>Partner</h4><p>Joint projects and proposals with universities, agencies and industry teams.</p></div>
+        <div class="step reveal"><div class="mono">Goal</div><h4>Institute</h4><p>A standing research center at Oregon State with its own research programs and graduate training.</p></div>
+      </div>
+    </div>
+
+    <div class="board reveal" aria-label="Current status">
+      <div class="row"><span class="mono">Hosting</span><span class="what">Journal hosting with OSU Libraries on OJS@OregonDigital</span><span class="st go">In progress</span></div>
+      <div class="row"><span class="mono">Sponsorship</span><span class="what">Faculty sponsor: Dr. Carolyn Fonyo, Environmental Sciences</span><span class="st ok">Confirmed</span></div>
+      <div class="row"><span class="mono">Identifiers</span><span class="what">ISSN through the Library of Congress, DOIs through Crossref</span><span class="st next">Next</span></div>
+      <div class="row"><span class="mono">Editorial board</span><span class="what">Founding editors and reviewers from universities, NASA and industry</span><span class="st go">Recruiting</span></div>
+      <div class="row"><span class="mono">First issue</span><span class="what">Volume 1, Issue 1</span><span class="st next">2027</span></div>
+    </div>
+  </section>
+
+  <section class="join" id="join">
+    <div class="bg"></div>
+    <div class="label mono">06 · Join</div>
+    <h2 class="reveal">Build it<br><span style="color:transparent;-webkit-text-stroke:1.5px var(--ink)">with us</span></h2>
+    <div class="asks">
+      <a class="ask reveal" href="mailto:souzacam@oregonstate.edu?subject=Space%20Futures%3A%20submission"><div class="mono hot">Authors</div><h4>Submit <span>→</span></h4><p>Research articles, reviews, data papers, methods and perspectives for our first issues.</p></a>
+      <a class="ask reveal" href="mailto:souzacam@oregonstate.edu?subject=Space%20Futures%3A%20reviewing"><div class="mono hot">Experts</div><h4>Review <span>→</span></h4><p>Join the reviewer pool. One or two reviews a year in your area makes a real difference.</p></a>
+      <a class="ask reveal" href="mailto:souzacam@oregonstate.edu?subject=Space%20Futures%3A%20collaboration"><div class="mono hot">Partners</div><h4>Collaborate <span>→</span></h4><p>Labs, agencies and companies interested in joint research with the center.</p></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>
+    <a class="brand" href="#top" style="border:0;margin-bottom:16px"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true" style="width:26px;height:26px"><circle cx="16" cy="16" r="6" fill="#FF5A1F"/><ellipse cx="16" cy="16" rx="15" ry="6" stroke="#ECEEF2" stroke-width="1.2" transform="rotate(-28 16 16)"/></svg><b>Space Futures</b></a>
+    <p>Research center and diamond open access journal at Oregon State University, Corvallis, Oregon.</p>
+  </div>
+  <div>
+    <div class="mono" style="margin-bottom:12px">Contact</div>
+    <p>Cameron Souza, Founding Editor<br><a href="mailto:souzacam@oregonstate.edu">souzacam@oregonstate.edu</a></p>
+  </div>
+  <div>
+    <div class="mono" style="margin-bottom:12px">Affiliation</div>
+    <p>College of Earth, Ocean, and Atmospheric Sciences<br>Oregon State University</p>
+  </div>
+  <div class="fine mono"><span>© 2026 Space Futures</span><span>Content CC BY 4.0 · Imagery courtesy NASA, NASA/JPL-Caltech</span></div>
+</footer>
+
+<script>
+// starfield
+(()=>{const c=document.getElementById('stars'),x=c.getContext('2d');let w,h,s=[];const dpr=Math.min(devicePixelRatio||1,2);
+function size(){w=c.width=innerWidth*dpr;h=c.height=innerHeight*dpr;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';
+s=Array.from({length:Math.round(innerWidth*innerHeight/5200)},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.1*dpr+.2,a:Math.random(),v:Math.random()*.012+.003,z:Math.random()*.6+.2}))}
+size();addEventListener('resize',size);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let sy=0;
+function draw(){x.clearRect(0,0,w,h);for(const p of s){p.a+=p.v;const o=.35+.45*Math.abs(Math.sin(p.a));let y=(p.y-sy*p.z*dpr)%h;if(y<0)y+=h;x.globalAlpha=o;x.fillStyle='#fff';x.beginPath();x.arc(p.x,y,p.r,0,6.283);x.fill()}if(!still)requestAnimationFrame(draw)}
+addEventListener('scroll',()=>{sy=scrollY*.15},{passive:true});draw();})();
+// reveals
+const io=new IntersectionObserver(e=>e.forEach(i=>{if(i.isIntersecting){i.target.classList.add('in');io.unobserve(i.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*90+'ms';io.observe(el)});
+// parallax bands
+const par=[...document.querySelectorAll('[data-par]')];
+function pf(){for(const b of par){const r=b.parentElement.getBoundingClientRect();const p=(r.top+r.height/2-innerHeight/2)/innerHeight;b.style.transform=`translate3d(0,${p*-12}%,0) scale(1.08)`}}
+addEventListener('scroll',()=>requestAnimationFrame(pf),{passive:true});pf();
+// nav solidify
+const nav=document.querySelector('header.nav');addEventListener('scroll',()=>{nav.style.background=scrollY>60?'#030406e8':''},{passive:true});
+</script>
+</body>
+</html>
