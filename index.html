@@ -41,18 +41,18 @@ nav.links a:hover{color:#fff}
 
 /* hero */
 .hero{position:relative;height:100svh;min-height:640px;display:flex;align-items:flex-end;overflow:hidden;background:#000}
-.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero video{opacity:0;transition:opacity 1.6s ease;transform:scale(1.04)}
-.hero video.ready{opacity:1}
-.hero::after{content:"";position:absolute;inset:0;background:
-  linear-gradient(180deg,rgba(5,7,10,.55) 0%,rgba(5,7,10,0) 30%,rgba(5,7,10,.15) 55%,rgba(5,7,10,.92) 88%,var(--bg) 100%),
-  radial-gradient(130% 90% at 30% 60%,transparent 30%,rgba(5,7,10,.55) 100%)}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero video{opacity:0;transform:scale(1.14);transform-origin:85% 45%;transition:opacity 2.4s ease,transform 40s cubic-bezier(.15,.6,.2,1)}
+.hero video.ready{opacity:1;transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 70%,var(--bg) 100%)}
+.hero{background:#000}
+@media(max-aspect-ratio:4/5){.hero::after{background:linear-gradient(180deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,0) 25%,rgba(0,0,0,.55) 50%,rgba(5,7,10,.9) 75%,var(--bg) 100%)}}
 .hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:clamp(64px,11vh,120px)}
-.hero h1{font-stretch:80%;font-weight:700;font-size:min(13vw,19svh,190px);letter-spacing:-.02em;text-transform:uppercase;line-height:.9;margin:20px 0 26px}
+.hero h1{font-stretch:100%;font-weight:600;font-size:min(9vw,8.5svh,76px);letter-spacing:.01em;text-transform:uppercase;line-height:1;margin:18px 0 22px}
 .hero h1,.hero p,.hero .actions,.hero .eyebrow{opacity:0;transform:translateY(16px);animation:up 1.2s cubic-bezier(.2,.7,.1,1) forwards}
 .hero h1{animation-delay:.25s}.hero p{animation-delay:.5s}.hero .actions{animation-delay:.7s}
 @keyframes up{to{opacity:1;transform:none}}
-.hero p{max-width:620px;font-size:clamp(18px,1.6vw,21px);color:#D4D7DD}
+.hero p{max-width:520px;font-size:clamp(18px,1.6vw,21px);color:#D4D7DD}
 .hero .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
 .btn{display:inline-block;font-size:15px;font-weight:500;text-decoration:none;padding:13px 22px;border:1px solid rgba(233,235,239,.28);color:var(--ink);transition:.2s;backdrop-filter:blur(4px)}
 .btn:hover{border-color:var(--ink)}
@@ -189,12 +189,10 @@ footer a:hover{color:var(--ink)}
 <main id="main">
   <section class="hero" id="top" style="padding:0">
     <img class="poster" src="poster.jpg" alt="">
-    <video id="heroVideo" muted loop playsinline preload="auto" poster="poster.jpg" aria-label="Earth seen from the International Space Station: city lights at night, an aurora, a cargo spacecraft and a desert coastline">
-      <source src="hero.mp4" type="video/mp4">
-    </video>
+    <video id="heroVideo" muted loop playsinline preload="auto" poster="poster.jpg" aria-label="Earth setting behind the Moon, filmed by the Artemis II Orion spacecraft"></video>
     <div class="wrap">
       <div class="eyebrow">Oregon State University</div>
-      <h1>Space<br>Futures</h1>
+      <h1>Space Futures</h1>
       <p>An interdisciplinary research center and open access journal that connects the people and fields working on the future of space science.</p>
       <div class="actions">
         <a class="btn primary" href="#about">Explore the center</a>
@@ -379,7 +377,7 @@ footer a:hover{color:var(--ink)}
         <ul><li><a href="#about">About</a></li><li><a href="#research">Research</a></li><li><a href="#center">Center</a></li><li><a href="#journal">Journal</a></li><li><a href="#people">People</a></li><li><a href="#involved">Get involved</a></li></ul>
       </div>
     </div>
-    <div class="fine"><span>© 2026 Space Futures. Site content licensed under CC BY 4.0.</span><span>Video and images: NASA, NASA/JPL-Caltech, NASA/ESA/CSA/STScI</span></div>
+    <div class="fine"><span>© 2026 Space Futures. Site content licensed under CC BY 4.0.</span><span>Video: NASA Artemis II. Images: NASA, NASA/JPL-Caltech, NASA/ESA/CSA/STScI</span></div>
   </div>
 </footer>
 
@@ -390,6 +388,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
 // hero video
 const v=document.getElementById('heroVideo'),b=document.getElementById('vbtn'),ic=document.getElementById('vicon');
+const tall=matchMedia('(max-aspect-ratio:4/5)').matches;v.poster=tall?'poster-tall.jpg':'poster.jpg';v.src=tall?'hero-tall.mp4':'hero.mp4';document.querySelector('.hero .poster').src=v.poster;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const pauseIcon='<rect x="2" y="1" width="3.5" height="12"/><rect x="8.5" y="1" width="3.5" height="12"/>',playIcon='<path d="M3 1l10 6-10 6z"/>';
 function setIcon(){const p=v.paused;ic.innerHTML=p?playIcon:pauseIcon;b.setAttribute('aria-label',p?'Play background video':'Pause background video')}
