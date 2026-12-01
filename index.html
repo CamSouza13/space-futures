@@ -41,10 +41,13 @@ nav.links a:hover{color:#fff}
 
 /* hero */
 .hero{position:relative;height:100svh;min-height:640px;display:flex;align-items:flex-end;overflow:hidden;background:#000}
-.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
-.hero video{opacity:0;transform:scale(1.14);transform-origin:85% 45%;transition:opacity 2.4s ease,transform 40s cubic-bezier(.15,.6,.2,1)}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.hero video{opacity:0;transform:scale(1.06);transform-origin:50% 30%;transition:opacity 2.4s ease,transform 40s cubic-bezier(.15,.6,.2,1)}
 .hero video.ready{opacity:1;transform:scale(1)}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 70%,var(--bg) 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 60%),linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 20%,rgba(0,0,0,.1) 50%,rgba(5,7,10,.75) 80%,var(--bg) 100%)}
+.hero .wrap{text-shadow:0 1px 18px rgba(0,0,0,.55)}
+.hero .eyebrow{color:#C9CDD5}
+.hero .btn{text-shadow:none}
 .hero{background:#000}
 @media(max-aspect-ratio:4/5){.hero::after{background:linear-gradient(180deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,0) 25%,rgba(0,0,0,.55) 50%,rgba(5,7,10,.9) 75%,var(--bg) 100%)}}
 .hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:clamp(64px,11vh,120px)}
@@ -189,7 +192,7 @@ footer a:hover{color:var(--ink)}
 <main id="main">
   <section class="hero" id="top" style="padding:0">
     <img class="poster" src="poster.jpg" alt="">
-    <video id="heroVideo" muted loop playsinline preload="auto" poster="poster.jpg" aria-label="Earth setting behind the Moon, filmed by the Artemis II Orion spacecraft"></video>
+    <video id="heroVideo" muted loop playsinline preload="auto" poster="poster.jpg" aria-label="City lights and clouds on Earth at night, filmed from the International Space Station"></video>
     <div class="wrap">
       <div class="eyebrow">Oregon State University</div>
       <h1>Space Futures</h1>
@@ -377,7 +380,7 @@ footer a:hover{color:var(--ink)}
         <ul><li><a href="#about">About</a></li><li><a href="#research">Research</a></li><li><a href="#center">Center</a></li><li><a href="#journal">Journal</a></li><li><a href="#people">People</a></li><li><a href="#involved">Get involved</a></li></ul>
       </div>
     </div>
-    <div class="fine"><span>© 2026 Space Futures. Site content licensed under CC BY 4.0.</span><span>Video: NASA Artemis II. Images: NASA, NASA/JPL-Caltech, NASA/ESA/CSA/STScI</span></div>
+    <div class="fine"><span>© 2026 Space Futures. Site content licensed under CC BY 4.0.</span><span>Video: NASA, International Space Station Expeditions 67 and 68. Images: NASA, NASA/JPL-Caltech, NASA/ESA/CSA/STScI</span></div>
   </div>
 </footer>
 
