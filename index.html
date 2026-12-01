@@ -59,9 +59,9 @@ nav.links a:hover{color:var(--ink)}
   radial-gradient(120% 80% at 50% 40%,transparent 40%,#030406cc 100%)}
 .hero .scan{position:absolute;left:0;right:0;height:1px;z-index:2;background:linear-gradient(90deg,transparent,var(--hot),transparent);opacity:.5;animation:scan 7s linear infinite}
 @keyframes scan{from{top:8%}to{top:96%}}
-.hero-in{position:relative;z-index:3;width:100%;padding:0 var(--pad) clamp(40px,8vh,90px)}
+.hero-in{position:relative;z-index:3;width:100%;padding:110px var(--pad) clamp(40px,8vh,90px)}
 .hero h1{font-family:var(--display);font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:.84;letter-spacing:-.01em;
-  font-size:clamp(64px,15.5vw,250px);margin:18px 0 22px}
+  font-size:min(15.5vw,19svh,250px);margin:18px 0 22px}
 .hero h1 span{display:block;overflow:hidden}
 .hero h1 span i{display:block;font-style:normal;transform:translateY(105%);animation:rise 1.4s cubic-bezier(.2,.8,.1,1) forwards}
 .hero h1 span:nth-child(2) i{animation-delay:.15s;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
