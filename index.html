@@ -7,7 +7,7 @@
 <meta name="description" content="Space Futures is an interdisciplinary space science research center and diamond open access journal at Oregon State University.">
 <meta property="og:title" content="Space Futures | Oregon State University">
 <meta property="og:description" content="Interdisciplinary space science research center and diamond open access journal at Oregon State University.">
-<meta property="og:image" content="poster.jpg">
+<meta property="og:image" content="hero-earth.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,300..800&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
@@ -41,9 +41,9 @@ nav.links a:hover{color:#fff}
 
 /* hero */
 .hero{position:relative;height:100svh;min-height:640px;display:flex;align-items:flex-end;overflow:hidden;background:#000}
-.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%}
-.hero video{opacity:0;transform:scale(1.06);transform-origin:50% 30%;transition:opacity 2.4s ease,transform 40s cubic-bezier(.15,.6,.2,1)}
-.hero video.ready{opacity:1;transform:scale(1)}
+.hero .earth{position:absolute;inset:-4%;background:#000 url(hero-earth.jpg) center 30%/cover no-repeat;transform:scale(1.0) translate3d(0,0,0);will-change:transform;animation:earthdrift 120s ease-in-out infinite alternate;backface-visibility:hidden}
+@keyframes earthdrift{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.12) translate3d(-2.5%,1.2%,0)}}
+@media(max-aspect-ratio:4/5){.hero .earth{background-image:url(hero-earth-tall.jpg);background-position:center 20%}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 60%),linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 20%,rgba(0,0,0,.1) 50%,rgba(5,7,10,.75) 80%,var(--bg) 100%)}
 .hero .wrap{text-shadow:0 1px 18px rgba(0,0,0,.55)}
 .hero .eyebrow{color:#C9CDD5}
@@ -61,11 +61,6 @@ nav.links a:hover{color:#fff}
 .btn:hover{border-color:var(--ink)}
 .btn.primary{background:var(--ink);color:#05070A;border-color:var(--ink)}
 .btn.primary:hover{background:#fff}
-.vctl{position:absolute;z-index:3;right:var(--pad);bottom:clamp(64px,11vh,120px);display:flex;align-items:center;gap:12px}
-.vctl button{width:40px;height:40px;border:1px solid rgba(233,235,239,.3);background:rgba(5,7,10,.35);color:var(--ink);cursor:pointer;display:grid;place-items:center}
-.vctl button:hover{border-color:var(--ink)}
-.vctl svg{width:14px;height:14px;fill:currentColor}
-@media(max-width:700px){.vctl{bottom:auto;top:90px}}
 
 /* facts */
 .facts{border-bottom:1px solid var(--line)}
@@ -191,8 +186,7 @@ footer a:hover{color:var(--ink)}
 
 <main id="main">
   <section class="hero" id="top" style="padding:0">
-    <img class="poster" src="poster.jpg" alt="">
-    <video id="heroVideo" muted loop playsinline preload="auto" poster="poster.jpg" aria-label="City lights and clouds on Earth at night, filmed from the International Space Station"></video>
+    <div class="earth" role="img" aria-label="Moonlit Mediterranean and city lights at night, photographed from the International Space Station"></div>
     <div class="wrap">
       <div class="eyebrow">Oregon State University</div>
       <h1>Space Futures</h1>
@@ -202,7 +196,6 @@ footer a:hover{color:var(--ink)}
         <a class="btn" href="#journal">Read the journal</a>
       </div>
     </div>
-    <div class="vctl"><button id="vbtn" type="button" aria-label="Pause background video"><svg viewBox="0 0 14 14" id="vicon"><rect x="2" y="1" width="3.5" height="12"/><rect x="8.5" y="1" width="3.5" height="12"/></svg></button></div>
   </section>
 
   <div class="facts" aria-label="Key facts">
@@ -380,7 +373,7 @@ footer a:hover{color:var(--ink)}
         <ul><li><a href="#about">About</a></li><li><a href="#research">Research</a></li><li><a href="#center">Center</a></li><li><a href="#journal">Journal</a></li><li><a href="#people">People</a></li><li><a href="#involved">Get involved</a></li></ul>
       </div>
     </div>
-    <div class="fine"><span>© 2026 Space Futures. Site content licensed under CC BY 4.0.</span><span>Video: NASA, International Space Station Expeditions 67 and 68. Images: NASA, NASA/JPL-Caltech, NASA/ESA/CSA/STScI</span></div>
+    <div class="fine"><span>© 2026 Space Futures. Site content licensed under CC BY 4.0.</span><span>Hero: NASA, International Space Station Expeditions 67 and 68. Images: NASA, NASA/JPL-Caltech, NASA/ESA/CSA/STScI</span></div>
   </div>
 </footer>
 
@@ -389,19 +382,10 @@ const nav=document.getElementById('nav');
 const onScroll=()=>nav.classList.toggle('solid',scrollY>40);addEventListener('scroll',onScroll,{passive:true});onScroll();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
-// hero video
-const v=document.getElementById('heroVideo'),b=document.getElementById('vbtn'),ic=document.getElementById('vicon');
-const tall=matchMedia('(max-aspect-ratio:4/5)').matches;v.poster=tall?'poster-tall.jpg':'poster.jpg';v.src=tall?'hero-tall.mp4':'hero.mp4';document.querySelector('.hero .poster').src=v.poster;
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const pauseIcon='<rect x="2" y="1" width="3.5" height="12"/><rect x="8.5" y="1" width="3.5" height="12"/>',playIcon='<path d="M3 1l10 6-10 6z"/>';
-function setIcon(){const p=v.paused;ic.innerHTML=p?playIcon:pauseIcon;b.setAttribute('aria-label',p?'Play background video':'Pause background video')}
-v.addEventListener('playing',()=>v.classList.add('ready'));
-if(!still){v.play().catch(()=>{})}
-b.addEventListener('click',()=>{v.paused?v.play():v.pause();setTimeout(setIcon,50)});
-v.addEventListener('pause',setIcon);v.addEventListener('play',setIcon);setIcon();
 // gentle parallax on bands
 const par=[...document.querySelectorAll('[data-par]')];
 function pf(){for(const el of par){const r=el.parentElement.getBoundingClientRect();const p=(r.top+r.height/2-innerHeight/2)/innerHeight;el.style.transform=`translate3d(0,${p*-8}%,0)`}}
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 if(!still){addEventListener('scroll',()=>requestAnimationFrame(pf),{passive:true});pf()}
 </script>
 </body>
