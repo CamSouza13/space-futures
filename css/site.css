@@ -32,13 +32,14 @@ section{padding:clamp(46px,5.4vw,76px) 0;border-bottom:1px solid var(--r2)}
 .sh h2{font-size:clamp(22px,2.6vw,36px);max-width:25ch}
 .sh .lab{padding-top:7px}
 .bd{margin-top:24px}
+.bd h2{margin-bottom:24px}
 .bd p{margin-bottom:1.05em;max-width:74ch;color:#2E3237;font-size:16.5px}
 .bd p:last-child{margin-bottom:0}
 .bd p.q{color:var(--b);font-size:15px}
 @media(max-width:800px){.sh{grid-template-columns:1fr;gap:14px}}
 .plate{position:relative;height:clamp(260px,42vh,480px);overflow:hidden;background:#000;border-bottom:1px solid var(--r2)}
 .plate .bgi{position:absolute;inset:0;background-size:cover;background-position:center}
-.plate .cr{position:absolute;right:14px;bottom:11px;font-family:'Martian Mono',monospace;font-weight:300;font-size:9px;letter-spacing:.1em;color:rgba(255,255,255,.6);text-transform:uppercase}
+.plate .cr{position:absolute;right:14px;bottom:11px;font-family:'Martian Mono',monospace;font-weight:300;font-size:9px;letter-spacing:.1em;color:rgba(255,255,255,.6);text-transform:uppercase;text-shadow:0 1px 3px rgba(0,0,0,.55)}
 table{width:100%;border-collapse:collapse;margin-top:24px;font-size:15px}
 thead th{text-align:left;font-family:'Martian Mono',monospace;font-weight:300;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--d);padding:0 16px 10px 0;border-bottom:1px solid var(--ink)}
 tbody td{padding:14px 16px 14px 0;border-bottom:1px solid var(--r2);vertical-align:top;color:var(--b)}
